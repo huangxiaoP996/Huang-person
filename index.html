@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄小鹏 HUANG Xiaopeng · 个人简历网站</title>
+<meta name="description" content="黄小鹏，机械设计制造及其自动化，结构设计 / CAE 仿真 / 增材制造作品集与简历。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23131313'/%3E%3Ctext x='16' y='22' font-size='16' fill='white' text-anchor='middle' font-family='Georgia,serif' font-weight='bold'%3EH%3C/text%3E%3C/svg%3E">
+<style>
+/* ============ 设计令牌 ============ */
+:root{
+  --bg:#ffffff; --bg-2:#f3f3f0; --ink:#131313; --ink-2:#565653; --ink-3:#8c8c88;
+  --line:#e4e4df; --black:#131313; --white:#ffffff;
+  --serif:Georgia,"Times New Roman","Noto Serif SC","Source Han Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:ui-monospace,"Cascadia Code",Consolas,"Courier New",monospace;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  --pad:clamp(20px,5vw,64px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none}
+::selection{background:var(--ink);color:var(--white)}
+
+/* ============ 通用 ============ */
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(64px,9vw,110px) 0;position:relative;scroll-margin-top:64px}
+.alt{background:var(--bg-2)}
+.sec-head{margin-bottom:clamp(32px,5vw,56px)}
+.sec-index{font-family:var(--mono);font-size:13px;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase;margin-bottom:10px}
+.sec-title{font-family:var(--serif);font-size:clamp(28px,4.2vw,44px);font-weight:700;letter-spacing:.01em;line-height:1.2}
+.sec-sub{margin-top:12px;color:var(--ink-2);max-width:56ch}
+.sec-sub-wide{max-width:none;white-space:nowrap}
+
+/* 滚动揭示 */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
+
+/* ============ 顶部导航 ============ */
+.nav{position:fixed;top:18px;left:0;right:0;z-index:100;padding:0 var(--pad);transition:transform .3s var(--ease)}
+.nav-inner{max-width:1180px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--black);color:var(--white);border-radius:999px;padding:0 24px;box-shadow:0 10px 28px rgba(19,19,19,.18)}
+.brand{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.04em;display:flex;align-items:baseline;gap:8px;color:var(--white)}
+.brand small{font-family:var(--mono);font-size:11px;color:#b5b5b0;letter-spacing:.14em}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-link{position:relative;font-size:14.5px;color:#c9c9c4;padding:6px 0;transition:color .25s}
+.nav-link::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1.5px;background:var(--white);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav-link:hover,.nav-link.active{color:var(--white)}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1);transform-origin:left}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.lang-btn{font-family:var(--mono);font-size:13px;border:1px solid rgba(255,255,255,.3);color:var(--white);padding:6px 12px;border-radius:999px;transition:all .25s;display:flex;gap:6px;align-items:center}
+.lang-btn:hover{background:var(--white);color:var(--black);border-color:var(--white)}
+.lang-btn .on{font-weight:700}
+.menu-btn{display:none;width:44px;height:44px;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.menu-btn span{width:22px;height:1.6px;background:var(--white);transition:transform .3s var(--ease),opacity .3s}
+.menu-btn.open span:nth-child(1){transform:translateY(6.6px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
+
+/* ============ Hero ============ */
+.hero{background:var(--bg-2);color:var(--ink);min-height:100vh;display:flex;align-items:center;padding:118px var(--pad) 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(19,19,19,.07) 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+.hero-inner{position:relative;width:100%;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch;text-align:center;min-width:0}
+.hero-inner>*{min-width:0;max-width:100%}
+.hero-greet{align-self:center;display:inline-flex;align-items:center;gap:9px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--ink-2);margin-bottom:26px}
+.hero-greet .dot{width:8px;height:8px;border-radius:50%;background:var(--black)}
+.hero-title{font-family:var(--serif);font-size:clamp(34px,5.6vw,58px);font-weight:700;line-height:1.16;letter-spacing:.01em;width:100%}
+.hero-title .line1{display:block}
+.hero-title .latin{display:block;font-family:var(--mono);font-size:clamp(13px,1.6vw,16px);letter-spacing:.28em;color:var(--ink-3);font-weight:400;margin-top:10px}
+.hero-title .line2{display:block;font-size:clamp(18px,2.6vw,26px);font-weight:500;color:var(--ink-2);margin-top:16px;letter-spacing:.02em;overflow-wrap:break-word;word-break:break-word}
+.hero-tag{align-self:center;margin-top:18px;color:var(--ink-2);max-width:52ch;width:100%;overflow-wrap:break-word;word-break:break-word}
+.hero-photo{position:relative;align-self:center;margin:34px 0 6px;width:min(258px,62vw);aspect-ratio:1}
+.hero-photo .blob{position:absolute;inset:8%;background:var(--line);border-radius:50%;z-index:0}
+.hero-photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:50%}
+.hero-stats{align-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(20px,4vw,44px);margin-top:28px;padding-top:26px;border-top:1px solid var(--line);width:100%;max-width:760px}
+.stat{flex:1 1 0;min-width:72px;text-align:center}
+.stat b{display:block;font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);font-weight:700;line-height:1.1;text-align:center}
+.stat span{display:block;margin-top:6px;font-size:13px;color:var(--ink-3);text-align:center}
+.hero-cta{align-self:center;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:32px}
+
+/* ============ 按钮 ============ */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;font-size:15px;font-weight:500;border:1px solid transparent;position:relative;overflow:hidden;transition:color .3s var(--ease),border-color .3s;z-index:0}
+.btn .arrow{transition:transform .3s var(--ease)}
+.btn:hover .arrow{transform:translateX(5px)}
+.btn-ink{background:var(--black);color:var(--white)}
+.btn-ink::before{content:"";position:absolute;inset:0;background:var(--bg-2);z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .35s var(--ease)}
+.btn-ink:hover{color:var(--black);border-color:var(--line)}
+.btn-ink:hover::before{transform:scaleY(1);transform-origin:top}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);background:var(--ink);color:var(--white)}
+
+/* ============ 简历 ============ */
+.cv-toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:36px}
+.cv-block{margin-bottom:42px}
+.cv-block:last-child{margin-bottom:0}
+.cv-block-title{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-size:22px;font-weight:700;margin-bottom:24px}
+.cv-block-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.timeline{display:grid;grid-template-columns:150px 28px minmax(0,1fr);gap:0 18px}
+.tl-item{display:contents}
+.tl-date{font-family:var(--mono);font-size:13.5px;color:var(--ink-2);padding-top:3px}
+.tl-axis{position:relative;justify-self:center;width:100%;height:100%}
+.tl-axis::before{content:"";position:absolute;left:50%;top:0;bottom:-6px;width:1px;background:var(--line)}
+.tl-dot{position:absolute;left:50%;top:7px;width:11px;height:11px;background:var(--black);border:2px solid var(--white);transform:translateX(-50%);border-radius:50%;box-shadow:0 0 0 1px var(--black)}
+.tl-body{padding-bottom:30px;min-width:0;overflow-wrap:break-word}
+.tl-body h3{font-size:17px;font-weight:600}
+.tl-body .sub{font-size:14px;color:var(--ink-2);margin:4px 0 10px}
+.tl-body ul{margin-top:8px;display:grid;gap:8px}
+.tl-body li{position:relative;padding-left:18px;color:var(--ink-2);font-size:15px}
+.tl-body li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:1.5px;background:var(--ink-3)}
+.proj{border:1px solid var(--line);padding:24px;margin-bottom:18px;transition:border-color .3s,transform .3s var(--ease)}
+.proj:hover{border-color:var(--ink);transform:translateY(-3px)}
+.proj-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:12px}
+.proj-head h3{font-size:17px;font-weight:600}
+.proj-head .tag{font-family:var(--mono);font-size:12px;color:var(--ink-3);letter-spacing:.08em}
+.proj ul{display:grid;gap:8px}
+.proj li{position:relative;padding-left:18px;color:var(--ink-2);font-size:15px}
+.proj li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:1.5px;background:var(--ink-3)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.skill-group{background:var(--bg);padding:22px}
+.skill-group h4{font-size:14px;font-weight:600;margin-bottom:14px;font-family:var(--mono);letter-spacing:.06em}
+.skill-group ul{display:flex;flex-wrap:wrap;gap:8px}
+.skill-group li{font-size:13.5px;border:1px solid var(--line);padding:6px 12px;border-radius:2px;color:var(--ink-2);transition:all .25s}
+.skill-group li:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+
+/* ============ 作品 ============ */
+.works-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.work-card{border:1px solid var(--line);background:var(--bg);cursor:pointer;overflow:hidden;transition:border-color .3s,transform .35s var(--ease)}
+.work-card:hover{border-color:var(--ink);transform:translateY(-5px)}
+.work-media{aspect-ratio:4/3;overflow:hidden;background:var(--bg-2)}
+.work-media img{width:100%;height:100%;object-fit:cover;filter:grayscale(.82);transition:filter .4s,transform .5s var(--ease)}
+.work-video{width:100%;height:100%;object-fit:cover;background:#111;display:block}
+.work-card:hover .work-media img{filter:grayscale(0);transform:scale(1.04)}
+.work-info{padding:16px 18px;border-top:1px solid var(--line)}
+.work-info h3{font-size:15.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.work-info .wtag{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:4px}
+.work-info .arrow{opacity:0;transform:translateX(-6px);transition:all .3s var(--ease)}
+.work-card:hover .arrow{opacity:1;transform:translateX(0)}
+
+/* ============ 荣誉 ============ */
+.honor-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,60px);align-items:start}
+.honor-side{display:flex;flex-direction:column;gap:28px;min-width:0}
+.card-deck{position:relative;aspect-ratio:4/3}
+.honor-group{margin-bottom:28px}
+.honor-group:last-child{margin-bottom:0}
+#sideList .honor-group{margin-bottom:0}
+.honor-group h3{font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.honor-group li{padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px;line-height:1.6;color:var(--ink-2);display:flex;gap:10px}
+.honor-group li::before{content:"—";color:var(--ink-3);flex-shrink:0}
+.honor-group li.has-cert{cursor:pointer;transition:color .25s,padding-left .25s}
+.honor-group li.has-cert:hover,.honor-group li.has-cert.active{color:var(--ink);padding-left:6px}
+.deck-card{position:absolute;inset:0;border:1px solid var(--line);background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12);--r:0;--dir:1;transform:translate(calc(14px*var(--r)),calc(10px*var(--r)))rotate(calc(-3deg*var(--dir)*var(--r)))scale(calc(1 - .05*var(--r)));opacity:calc(1 - .12*var(--r));z-index:calc(20 - var(--r));transition:transform .55s var(--ease),opacity .4s var(--ease),box-shadow .4s}
+.deck-card.portrait{left:50%;right:auto;top:0;bottom:0;width:62%}
+.deck-card.portrait{transform:translateX(-50%) translate(calc(14px*var(--r)),calc(10px*var(--r)))rotate(calc(-3deg*var(--dir)*var(--r)))scale(calc(1 - .05*var(--r)))}
+.deck-card img{width:100%;height:100%;object-fit:contain}
+.deck-cap{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:13px;line-height:1.4;opacity:0;transition:opacity .3s}
+.deck-card.active .deck-cap{opacity:1}
+
+/* ============ 联系 ============ */
+.contact{background:var(--black);color:var(--white)}
+.contact .sec-sub{color:#a9a9a4}
+.contact-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);margin-top:36px}
+.contact-card{background:var(--black);padding:28px 24px;transition:background .3s}
+.contact-card:hover{background:#1f1f1f}
+.contact-card .k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:#a9a9a4;text-transform:uppercase;margin-bottom:10px}
+.contact-card .v{font-size:16px;font-weight:500;word-break:break-all}
+.contact-card .action{margin-top:12px;font-size:13.5px;color:#cfcfca;display:inline-flex;gap:6px;align-items:center}
+.footer{border-top:1px solid rgba(255,255,255,.12);padding:28px 0;margin-top:64px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:12px;color:#8c8c88}
+
+/* ============ 灯箱 ============ */
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(13,13,13,.92);display:none;align-items:center;justify-content:center;padding:5vw}
+.lightbox.open{display:flex;animation:fadeIn .25s var(--ease)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.lb-img{max-width:min(880px,90vw);max-height:76vh;object-fit:contain;border:1px solid rgba(255,255,255,.2)}
+.lb-caption{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:#e8e8e4;font-size:14px;text-align:center;max-width:80vw}
+.lb-btn{position:absolute;width:44px;height:44px;border:1px solid rgba(255,255,255,.35);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .25s}
+.lb-btn:hover{background:#fff;color:#000}
+.lb-close{top:22px;right:22px}
+.lb-prev{left:22px;top:50%;transform:translateY(-50%)}
+.lb-next{right:22px;top:50%;transform:translateY(-50%)}
+
+/* ============ 返回顶部 / Toast ============ */
+.to-top{position:fixed;right:24px;bottom:24px;width:46px;height:46px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(12px);transition:all .3s var(--ease);z-index:90}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:#444}
+.toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 22px;font-size:14px;opacity:0;pointer-events:none;transition:all .3s var(--ease);z-index:210}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ============ 响应式 ============ */
+@media (max-width:900px){
+  .works-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skills{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .honor-layout{grid-template-columns:minmax(0,1fr)}
+  .card-deck{width:100%;margin:0 0 8px}
+  .contact-cards{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:768px){
+  .nav-links{position:fixed;top:76px;left:var(--pad);right:var(--pad);background:var(--black);flex-direction:column;gap:0;border-radius:20px;padding:12px 22px;transform:translateY(-12px);opacity:0;pointer-events:none;transition:all .3s var(--ease)}
+  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+  .nav-links .nav-link{padding:13px 0;width:100%;border-bottom:1px solid rgba(255,255,255,.12);color:#d6d6d1}
+  .menu-btn{display:flex}
+  .hero-cta,.hero-stats{justify-content:center}
+  .timeline{grid-template-columns:110px 22px minmax(0,1fr);gap:0 12px}
+  .sec-sub-wide{white-space:normal}
+}
+@media (max-width:520px){
+  .works-grid{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr}
+  .gallery{grid-template-columns:minmax(0,1fr)}
+  .hero-title .line2{font-size:17px}
+  .hero-stats{gap:18px 12px}
+  .stat{flex:1 1 30%;min-width:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="brand">黄小鹏<small>HUANG XIAOPENG</small></a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a class="nav-link" href="#home" data-i18n="nav_home">首页</a>
+      <a class="nav-link" href="#resume" data-i18n="nav_resume">简历</a>
+      <a class="nav-link" href="#works" data-i18n="nav_works">作品</a>
+      <a class="nav-link" href="#honors" data-i18n="nav_honors">荣誉</a>
+      <a class="nav-link" href="#contact" data-i18n="nav_contact">联系</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-btn" id="langBtn" aria-label="切换语言">
+        <span class="on" id="langZh">中</span><span id="langEn">EN</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-greet rv"><span class="dot"></span><span data-i18n="hero_greet">你好，我是</span></div>
+    <h1 class="hero-title rv">
+      <span class="line1">黄小鹏<span class="latin">HUANG XIAOPENG</span></span>
+      <span class="line2" data-i18n="hero_role">机械设计制造及其自动化 · 工程管理方向</span>
+    </h1>
+    <p class="hero-tag rv" data-i18n="hero_tag">从三维建模、CAE 有限元仿真到样机制造与验证，专注把结构方案做成可落地的产品。</p>
+    <div class="hero-photo rv">
+      <span class="blob"></span>
+      <img src="assets/avatar.png" alt="黄小鹏证件照">
+    </div>
+    <div class="hero-stats rv">
+      <div class="stat"><b>1</b><span data-i18n="stat_patent">专利</span></div>
+      <div class="stat"><b>3</b><span data-i18n="stat_nat">国家级</span></div>
+      <div class="stat"><b>3</b><span data-i18n="stat_prov">省级</span></div>
+      <div class="stat"><b>7</b><span data-i18n="stat_school">校级</span></div>
+      <div class="stat"><b>4</b><span data-i18n="stat_scholar">奖学金</span></div>
+    </div>
+    <div class="hero-cta rv">
+      <a href="#works" class="btn btn-ink"><span data-i18n="cta_works">查看作品</span><span class="arrow">→</span></a>
+      <a class="btn btn-ghost" id="heroDownload" href="assets/docs/黄小鹏-中文简历.pdf" download><span data-i18n="cta_cv">下载简历</span><span class="arrow">↓</span></a>
+      <a href="#contact" class="btn btn-ghost" data-i18n="cta_contact">联系我</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 简历 ===== -->
+<section class="alt" id="resume">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-index" data-i18n="cv_index">01 / CV</div>
+      <h2 class="sec-title" data-i18n="cv_title">个人简历</h2>
+      <p class="sec-sub sec-sub-wide" data-i18n="cv_sub">教育背景、实习经历、项目经历与专业技能。</p>
+    </div>
+    <div class="cv-toolbar rv">
+      <div></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-ghost" id="cvCn" href="assets/docs/黄小鹏-中文简历.pdf" download><span data-i18n="cv_cn">中文简历 PDF</span></a>
+        <a class="btn btn-ghost" id="cvEn" href="assets/docs/HUANG-Xiaopeng-CV-EN.pdf" download><span data-i18n="cv_en">English CV PDF</span></a>
+      </div>
+    </div>
+
+    <div class="cv-block rv">
+      <h3 class="cv-block-title" data-i18n="cv_edu">教育背景</h3>
+      <div class="timeline" id="eduList"></div>
+    </div>
+
+    <div class="cv-block rv">
+      <h3 class="cv-block-title" data-i18n="cv_exp">实习经历</h3>
+      <div class="timeline" id="expList"></div>
+    </div>
+
+    <div class="cv-block rv">
+      <h3 class="cv-block-title" data-i18n="cv_proj">项目经历</h3>
+      <div id="projList"></div>
+    </div>
+
+    <div class="cv-block rv">
+      <h3 class="cv-block-title" data-i18n="cv_skill">专业技能</h3>
+      <div class="skills" id="skillList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 作品 ===== -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-index" data-i18n="works_index">02 / WORKS</div>
+      <h2 class="sec-title" data-i18n="works_title">作品集</h2>
+      <p class="sec-sub" data-i18n="works_sub">减速器结构设计、有限元分析、工程图绘制与防触电插座创新设计。</p>
+    </div>
+    <div class="works-grid" id="worksGrid"></div>
+  </div>
+</section>
+
+<!-- ===== 荣誉 ===== -->
+<section class="alt" id="honors">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-index" data-i18n="honors_index">03 / HONORS</div>
+      <h2 class="sec-title" data-i18n="honors_title">荣誉与证书</h2>
+    </div>
+    <div class="honor-layout">
+      <div id="honorGroups" class="rv"></div>
+      <div class="honor-side rv rv-d1">
+        <div class="card-deck" id="cardDeck"></div>
+        <div id="sideList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系 ===== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-index" data-i18n="contact_index">04 / CONTACT</div>
+      <h2 class="sec-title" data-i18n="contact_title">取得联系</h2>
+      <p class="sec-sub" data-i18n="contact_sub">欢迎实习、项目合作或学术交流，可通过邮件或电话联系。</p>
+    </div>
+    <div class="contact-cards rv">
+      <div class="contact-card">
+        <div class="k" data-i18n="contact_email">Email</div>
+        <div class="v">huangxiaopeng2027@163.com</div>
+        <button class="action" id="copyEmail"><span data-i18n="contact_copy">复制邮箱</span><span class="arrow">→</span></button>
+      </div>
+      <div class="contact-card">
+        <div class="k" data-i18n="contact_phone">Phone</div>
+        <div class="v">+86 134 3317 4484</div>
+        <a class="action" href="tel:+8613433174484"><span data-i18n="contact_call">拨打电话</span><span class="arrow">→</span></a>
+      </div>
+      <div class="contact-card">
+        <div class="k" data-i18n="contact_loc">Location</div>
+        <div class="v" data-i18n="contact_loc_v">深圳 / 佛山，广东，中国</div>
+        <a class="action" href="#home"><span data-i18n="contact_top">返回顶部</span><span class="arrow">↑</span></a>
+      </div>
+    </div>
+    <footer class="footer">
+      <span>© 2026 HUANG Xiaopeng</span>
+      <span data-i18n="footer_note">Designed & Built with HTML / CSS / JS</span>
+    </footer>
+  </div>
+</section>
+
+<button class="to-top" id="toTop" aria-label="返回顶部">↑</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="关闭">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="上一张">←</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-btn lb-next" id="lbNext" aria-label="下一张">→</button>
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 数据（中英） ================= */
+const DATA = {
+  edu: {
+    zh: [
+      { date: "2027.09 – 2028.09", title: "都柏林大学（UCD）· 工程管理硕士", sub: "MEngSc Engineering Management · 已获条件录取（2026.10），QS 2027 世界大学排名前 100", pts: [] },
+      { date: "2025.09 – 至今", title: "广州华立学院 · 机械设计制造及其自动化（本科）", sub: "GPA 3.97 / 5.00（90.34 / 100）", pts: ["主修：机械原理、机械设计、液压与气压传动、机电传动控制等"] },
+      { date: "2022.09 – 2025.06", title: "广东水利电力职业技术学院 · 数字化设计与制造技术（专科）", sub: "GPA 4.25 / 5.00（90.26 / 100）", pts: ["主修：机械制图与 AutoCAD、机械制造工艺学、CAE 有限元分析等"] }
+    ],
+    en: [
+      { date: "2027.09 – 2028.09", title: "University College Dublin (UCD) · MEngSc Engineering Management", sub: "Conditional Offer (Oct 2026) · QS World University Top 100, 2027", pts: [] },
+      { date: "09/2025 – Present", title: "Guangzhou Huali College · B.Eng. Mechanical Design, Manufacturing & Automation", sub: "GPA 3.97 / 5.00 (90.34 / 100)", pts: ["Courses: Theory of Machines, Machine Design, Hydraulic & Pneumatic Transmission, Electromechanical Control"] },
+      { date: "09/2022 – 06/2025", title: "Guangdong Polytechnic of Water Resources and Electric Engineering · Diploma", sub: "Digital Design and Manufacturing Technology · GPA 4.25 / 5.00 (90.26 / 100)", pts: ["Courses: Engineering Drawing & AutoCAD, Manufacturing Technology, CAE Finite Element Analysis"] }
+    ]
+  },
+  exp: {
+    zh: [
+      { date: "08/2026 – 至今", title: "深圳科创学院（InnoX）· 项目中心实验室实习生", sub: "硬件孵化平台 · 原型实验室", pts: [
+        "负责原型实验室日常运行与维护，落实 7S 管理规范，支持学院硬件创业团队的产品开发与设计项目",
+        "使用 FDM / SLA / SLS 3D 打印与 CNC 设备制作功能样机并快速迭代；通过打印排期与资源优化，样机质量提升 20% 以上，设备利用率提升 30% 以上",
+        "参与斯坦福大学 BOSP 计划学术交流，与国际学生团队合作完成产品设计与样机制作；面向可制造性提出改进建议，样机结构强度提升 30% 以上，打印效率提升 50% 以上",
+        "协助沙特国王科技大学（KAUST）创新船项目完成 FDM / SLA / SLS 样机制作、测试与改进，样件结构强度提升 30% 以上"
+      ] },
+    ],
+    en: [
+      { date: "08/2026 – Present", title: "Shenzhen InnoX Academy · Prototyping Laboratory Intern", sub: "Hard-tech incubation platform", pts: [
+        "Support daily operation and maintenance of the prototyping laboratory, assisting startup teams in product development and design projects",
+        "Produce functional prototypes with FDM, SLA, SLS 3D printers and CNC tools; optimized printer scheduling raised print quality by over 20% and equipment utilization by more than 30%",
+        "Collaborated with Stanford University BOSP teams on product design and fabrication; DFM recommendations improved structural strength by over 30% and printing efficiency by more than 50%",
+        "Supported KAUST Innovation Ship project with FDM / SLA / SLS prototype fabrication, testing and refinement; structural strength improved by over 30%"
+      ] }
+    ]
+  },
+  proj: {
+    zh: [
+      { title: "安芯插座 · 双重保护防触电插座", tag: "Creo 11.0 · 中望3D · CAE", pts: [
+        "拆解分析市售插座安全缺陷，主导提出基于活动机械接电结构的防触电方案（纯机械结构、不依赖芯片），完成两次安全判定后才通电",
+        "使用 Creo 11.0 与中望 3D 完成三维建模与虚拟装配，CAE 有限元分析优化接电结构：强度提升 50% 以上，重量降低 30%",
+        "太尔时代 FDM 3D 打印制作样机并开展通电实验，一次通过验证；完全插入才通电（220V），单脚或未插入即断电（0V），触电风险降低 50% 以上",
+        "署名实用新型专利《一种双重保护防触电插座》（ZL 2024 2 1324288.3）"
+      ] },
+      { title: "插座电气连接结构创新 · 基于 ZW3D 的产品设计", tag: "ZW3D · 模块化设计 · FEA", pts: [
+        "以微动开关为核心控制元件重构内部连接机构，确保双插脚完全啮合前插座保持断电",
+        "引入“火线内凹”策略：主导电体置于面板下方 33.7 mm，最大限度减少手指意外接触",
+        "建立模块化装配框架，可快速重构为多插位变体（如六插位排插）",
+        "ZW3D 有限元验证 ABS 上盖与底座分别承受 9.8 MPa 与 1.2 MPa 载荷，最大应力远低于屈服极限；样机单脚插入测试确认可靠断电"
+      ] },
+      { title: "二级减速器结构设计与工程图绘制", tag: "SolidWorks · 虚拟装配 · ANSYS", pts: [
+        "完成减速器零件三维建模、虚拟装配与爆炸视图，输出齿轮、轴、箱座、箱盖等全套二维工程图",
+        "基于 ANSYS 开展齿轮传动接触应力与轴类有限元分析，校核结构强度"
+      ] }
+    ],
+    en: [
+      { title: "Anxin Socket — Double-Protection Anti-shock Socket", tag: "Creo 11.0 · ZW3D · CAE", pts: [
+        "Designed a see-saw mechanical lever mechanism (purely mechanical, no chip) that supplies power only after two safety checks and full insertion of both plug pins",
+        "Built 3D models, virtual assemblies and FEA in Creo 11.0 and ZW3D; structural strength improved by over 50% while weight reduced by 30%",
+        "Tiertime FDM prototypes passed electrical validation at first trial: powered at 220V only when fully inserted, cut to 0V on single-pin insertion; shock risk reduced by over 50%",
+        "Co-inventor of utility model patent ZL 2024 2 1324288.3"
+      ] },
+      { title: "Socket Electrical Connection Structure Innovation — ZW3D Design", tag: "ZW3D · Modular · FEA", pts: [
+        "Redesigned the internal connection mechanism with micro-switches as core control elements, keeping the socket de-energised until both pins fully engage",
+        "Live-wire recessing strategy: main live conductor placed 33.7 mm below the panel to minimise accidental finger contact",
+        "Modular assembly framework allowing easy reconfiguration for multi-outlet variants such as six-socket strips",
+        "ZW3D FEA verified ABS cover and base withstand 9.8 MPa and 1.2 MPa respectively, with maximum stress far below yield limits; single-pin insertion test confirmed reliable cut-off"
+      ] },
+      { title: "Two-stage Gearbox Design & Drafting", tag: "SolidWorks · Assembly · ANSYS", pts: [
+        "3D modeling, virtual assembly and exploded view of a two-stage gearbox; full 2D drawings of gears, shafts, housing and cover",
+        "Contact stress and shaft FEA in ANSYS to verify structural strength"
+      ] }
+    ]
+  },
+  skills: {
+    zh: [
+      { h: "工程设计软件", items: ["Creo", "中望3D ZW3D", "SolidWorks", "UG/NX", "AutoCAD", "ZWCAD", "Geomagic Wrap", "Geomagic Design X", "UP Studio", "Bambu Studio"] },
+      { h: "制造与设备", items: ["数控车床", "数控铣床", "加工中心", "3D 扫描仪", "FDM / SLA / SLS 打印机", "线切割", "激光切割"] },
+      { h: "办公软件", items: ["Word", "PowerPoint", "Excel"] }
+    ],
+    en: [
+      { h: "Design Software", items: ["Creo", "ZW3D", "SolidWorks", "UG/NX", "AutoCAD", "ZWCAD", "Geomagic Wrap", "Geomagic Design X", "UP Studio", "Bambu Studio"] },
+      { h: "Manufacturing", items: ["CNC Lathe", "CNC Milling", "Machining Center", "3D Scanner", "FDM / SLA / SLS Printer", "Wire EDM", "Laser Cutting"] },
+      { h: "Office", items: ["Word", "PowerPoint", "Excel"] }
+    ]
+  },
+  works: [
+    { src: "assets/works/gearbox-render.png", zh: "减速器整体渲染", en: "Gearbox Render", tagZh: "SolidWorks 建模", tagEn: "SolidWorks" },
+    { src: "assets/works/gearbox-assembly.png", zh: "透视装配体", en: "Transparent Assembly", tagZh: "虚拟装配", tagEn: "Virtual Assembly" },
+    { src: "assets/works/gearbox-exploded.png", zh: "减速器爆炸视图", en: "Exploded View", tagZh: "结构拆解", tagEn: "Structure Breakdown" },
+    { video: "assets/works/gear-stress.mp4", poster: "assets/works/gearbox-fea.png", zh: "齿轮传动接触应力云图", en: "Gear Contact Stress FEA", tagZh: "ANSYS 有限元仿真", tagEn: "ANSYS FEA" },
+    { video: "assets/works/shaft-stress.mp4", poster: "assets/works/shaft-fea.png", zh: "轴类有限元分析", en: "Shaft FEA", tagZh: "强度校核仿真", tagEn: "Strength Check" },
+    { src: "assets/works/gearbox-drawing.png", zh: "减速器装配工程图", en: "Gearbox Assembly Drawing", tagZh: "二维工程图", tagEn: "2D Drafting" },
+    { src: "assets/works/socket-exploded.jpg", zh: "安芯插座爆炸装配", en: "Anti-shock Socket Exploded View", tagZh: "Creo 结构设计", tagEn: "Creo Design" },
+    { src: "assets/works/socket-drawing.png", zh: "插座总装工程图", en: "Socket Assembly Drawing", tagZh: "二维工程图", tagEn: "2D Drafting" },
+    { video: "assets/works/gearbox-assembly.mp4", poster: "assets/works/gearbox-exploded.png", zh: "减速器装配与爆炸模拟", en: "Gearbox Assembly & Explosion Simulation", tagZh: "运动仿真", tagEn: "Motion Simulation" }
+  ],
+  honors: {
+    zh: [
+      { group: "专利成果", items: [
+        { t: "一种双重防触电插座 · 实用新型专利 ZL 2024 2 1324288.3", img: 5 }
+      ] },
+      { group: "国家级", items: [
+        { t: "第九届“创客中国”产教融合创新创业大赛 创客组三等奖", img: 6 },
+        { t: "CATICS 3D 团队一等奖（全国第 19 名）", img: 1 },
+        { t: "全国三维数字化创新设计大赛（龙鼎奖）全国三等奖", img: 2 }
+      ] },
+      { group: "省级", items: [
+        { t: "2025 广东省工科大学生实验综合技能竞赛 · 3D 与数控设计与制作组 一等奖", img: 0 },
+        { t: "广东省职业院校技能大赛 · 数字化设计与制造赛项 三等奖", img: 3 },
+        { t: "第十七届“高教杯”成图大赛广东省选拔赛 三等奖（轻量化设计晋级国赛）", img: 7 }
+      ] },
+      { group: "校级", items: [
+        { t: "中国国际大学生创新大赛（2024）校赛一等奖（晋级省赛）", img: 4 },
+        { t: "2022–2023 学年学业二等奖学金", img: 10, side: true },
+        { t: "2023–2024 学年学业一等奖学金", img: 11, side: true },
+        { t: "2024–2025 学年学业一等奖学金", img: 12, side: true },
+        { t: "2022–2023 学年优秀学生干部", img: 13, side: true },
+        { t: "2023–2024 学年优秀学生干部", img: 14, side: true },
+        { t: "2024–2025 学年优秀学生干部", img: 15, side: true },
+        { t: "2024–2025 学年优秀大学生标兵", img: 16, side: true },
+        { t: "2024–2025 学年素质分二等奖学金", img: 17, side: true },
+        { t: "CaTICs 2D 团队二等奖", img: 8 },
+        { t: "校级优秀毕业设计作品三等奖", img: 9 }
+      ] }
+    ],
+    en: [
+      { group: "Patent", items: [
+        { t: "Anti-shock Socket — Utility Model Patent ZL 2024 2 1324288.3", img: 5 }
+      ] },
+      { group: "National", items: [
+        { t: "3rd Prize, Maker China Integrated Innovation & Entrepreneurship Competition (National)", img: 6 },
+        { t: "First Prize (Team), CATICS 3D Design — 19th Nationwide", img: 1 },
+        { t: "Third Prize (Longding Award), National 3D Digital Design Competition", img: 2 }
+      ] },
+      { group: "Provincial", items: [
+        { t: "First Prize, Guangdong Undergraduate Engineering Experimental Skills Competition (3D Printing & CNC Machining)", img: 0 },
+        { t: "Third Prize, Guangdong Vocational Skills Competition, Digital Design & Manufacturing", img: 3 },
+        { t: "Third Prize, Higher Education Cup Graphics Competition, Guangdong; advanced to national final (lightweight design)", img: 7 }
+      ] },
+      { group: "University", items: [
+        { t: "First Prize, University Innovation & Entrepreneurship Competition; advanced to provincial round", img: 4 },
+        { t: "Academic Scholarship, 2nd Class, 2022–2023", img: 10, side: true },
+        { t: "Academic Scholarship, 1st Class, 2023–2024", img: 11, side: true },
+        { t: "Academic Scholarship, 1st Class, 2024–2025", img: 12, side: true },
+        { t: "Outstanding Student Cadre, 2022–2023", img: 13, side: true },
+        { t: "Outstanding Student Cadre, 2023–2024", img: 14, side: true },
+        { t: "Outstanding Student Cadre, 2024–2025", img: 15, side: true },
+        { t: "Model Student, 2024–2025", img: 16, side: true },
+        { t: "Merit Scholarship, 2nd Class, 2024–2025", img: 17, side: true },
+        { t: "Second Prize (Team), CATICS 2D", img: 8 },
+        { t: "Third Prize, Outstanding Graduation Design (University)", img: 9 }
+      ] }
+    ]
+  },
+  gallery: [
+    { src: "assets/awards/provincial-first-prize.png", zh: "广东省工科大学生竞赛一等奖", en: "Provincial First Prize" },
+    { src: "assets/awards/catics-3d-first.jpg", zh: "CATICS 3D 团队一等奖", en: "CATICS 3D First Prize (Team)" },
+    { src: "assets/awards/national-3d-third.jpg", zh: "全国三维数字化创新设计大赛 · 龙鼎奖", en: "National 3D Competition — Longding Award", p: 1 },
+    { src: "assets/awards/provincial-skill-third.png", zh: "省职业院校技能大赛三等奖", en: "Provincial Skill Competition Third Prize" },
+    { src: "assets/awards/innovation-first.jpg", zh: "中国国际大学生创新大赛校赛一等奖", en: "University Innovation & Entrepreneurship Competition — First Prize" },
+    { src: "assets/awards/patent.png", zh: "实用新型专利证书", en: "Utility Model Patent Certificate", p: 1 },
+    { src: "assets/awards/chuangke-third.jpg", zh: "创客中国创新创业大赛 · 创客组三等奖", en: "Maker China Innovation Competition — Third Prize (Maker Group)" },
+    { src: "assets/awards/gaojiaobei-third.jpg", zh: "高教杯成图大赛广东省选拔赛三等奖", en: "Higher Education Cup Graphics Competition, Guangdong — Third Prize" },
+    { src: "assets/awards/catics-2d-second.jpg", zh: "CaTICs 2D 团队二等奖", en: "CATICS 2D Second Prize (Team)" },
+    { src: "assets/awards/graduation-design-third.jpg", zh: "校级优秀毕业设计作品三等奖", en: "Outstanding Graduation Design, University — Third Prize" },
+    { src: "assets/awards/scholarship-22-second.jpg", zh: "2022–2023 学年学业二等奖学金", en: "Academic Scholarship, 2nd Class, 2022–2023" },
+    { src: "assets/awards/scholarship-23-first.jpg", zh: "2023–2024 学年学业一等奖学金", en: "Academic Scholarship, 1st Class, 2023–2024" },
+    { src: "assets/awards/scholarship-24-first.jpg", zh: "2024–2025 学年学业一等奖学金", en: "Academic Scholarship, 1st Class, 2024–2025" },
+    { src: "assets/awards/cadre-22.jpg", zh: "2022–2023 学年优秀学生干部", en: "Outstanding Student Cadre, 2022–2023" },
+    { src: "assets/awards/cadre-23.jpg", zh: "2023–2024 学年优秀学生干部", en: "Outstanding Student Cadre, 2023–2024" },
+    { src: "assets/awards/cadre-24.jpg", zh: "2024–2025 学年优秀学生干部", en: "Outstanding Student Cadre, 2024–2025" },
+    { src: "assets/awards/model-24.jpg", zh: "2024–2025 学年优秀大学生标兵", en: "Model Student, 2024–2025" },
+    { src: "assets/awards/merit-24-second.jpg", zh: "2024–2025 学年素质分二等奖学金", en: "Merit Scholarship, 2nd Class, 2024–2025" }
+  ]
+};
+
+const I18N = {
+  zh: {
+    nav_home:"首页", nav_resume:"简历", nav_works:"作品", nav_honors:"荣誉", nav_contact:"联系",
+    hero_greet:"你好，我是", hero_role:"机械设计制造及其自动化 · 工程管理方向",
+    hero_tag:"从三维建模、CAE 有限元仿真到样机制造与验证，专注把结构方案做成可落地的产品。",
+    stat_patent:"专利", stat_nat:"国家级", stat_prov:"省级", stat_school:"校级", stat_scholar:"奖学金",
+    cta_works:"查看作品", cta_cv:"下载简历", cta_contact:"联系我",
+    cv_index:"01 / CV", cv_title:"个人简历", cv_sub:"教育背景、实习经历、项目经历与专业技能。",
+    cv_cn:"中文简历 PDF", cv_en:"English CV PDF", cv_edu:"教育背景", cv_exp:"实习经历", cv_proj:"项目经历", cv_skill:"专业技能",
+    works_index:"02 / WORKS", works_title:"作品集", works_sub:"减速器结构设计、有限元分析、工程图绘制与防触电插座创新设计。",
+    honors_index:"03 / HONORS", honors_title:"荣誉与证书",
+    contact_index:"04 / CONTACT", contact_title:"取得联系", contact_sub:"欢迎实习、项目合作或学术交流，可通过邮件或电话联系。",
+    contact_email:"邮箱 Email", contact_copy:"复制邮箱", contact_phone:"电话 Phone", contact_call:"拨打电话",
+    contact_loc:"地点 Location", contact_loc_v:"深圳 / 佛山，广东，中国", contact_top:"返回顶部",
+    footer_note:"Designed & Built with HTML / CSS / JS"
+  },
+  en: {
+    nav_home:"Home", nav_resume:"CV", nav_works:"Works", nav_honors:"Honors", nav_contact:"Contact",
+    hero_greet:"Hello, I'm", hero_role:"Mechanical Design, Manufacturing & Automation · Engineering Management",
+    hero_tag:"From 3D modeling and CAE simulation to prototype fabrication and validation — turning structural concepts into working products.",
+    stat_patent:"Patent", stat_nat:"National", stat_prov:"Provincial", stat_school:"University", stat_scholar:"Scholarships",
+    cta_works:"View Works", cta_cv:"Download CV", cta_contact:"Contact Me",
+    cv_index:"01 / CV", cv_title:"Curriculum Vitae", cv_sub:"Education, experience, projects and technical skills.",
+    cv_cn:"Chinese CV PDF", cv_en:"English CV PDF", cv_edu:"Education", cv_exp:"Experience", cv_proj:"Projects", cv_skill:"Technical Skills",
+    works_index:"02 / WORKS", works_title:"Portfolio", works_sub:"Gearbox design, finite element analysis, engineering drawings and the anti-shock socket innovation.",
+    honors_index:"03 / HONORS", honors_title:"Honors & Certificates",
+    contact_index:"04 / CONTACT", contact_title:"Get in Touch", contact_sub:"Internship, collaboration or academic exchange welcome. Reach me by email or phone.",
+    contact_email:"Email", contact_copy:"Copy Email", contact_phone:"Phone", contact_call:"Call",
+    contact_loc:"Location", contact_loc_v:"Shenzhen / Foshan, Guangdong, China", contact_top:"Back to Top",
+    footer_note:"Designed & Built with HTML / CSS / JS"
+  }
+};
+
+let lang = localStorage.getItem("hxp-lang") || "zh";
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+/* ---------- 渲染 ---------- */
+function timelineHTML(list){
+  return list.map(it => `
+    <div class="tl-item">
+      <div class="tl-date">${it.date}</div>
+      <div class="tl-axis"><span class="tl-dot"></span></div>
+      <div class="tl-body">
+        <h3>${it.title}</h3>
+        <div class="sub">${it.sub}</div>
+        ${it.pts.length ? `<ul>${it.pts.map(p=>`<li>${p}</li>`).join("")}</ul>` : ""}
+      </div>
+    </div>`).join("");
+}
+function renderDynamic(){
+  $("#eduList").innerHTML = timelineHTML(DATA.edu[lang]);
+  $("#expList").innerHTML = timelineHTML(DATA.exp[lang]);
+  $("#projList").innerHTML = DATA.proj[lang].map(p => `
+    <article class="proj">
+      <div class="proj-head"><h3>${p.title}</h3><span class="tag">${p.tag}</span></div>
+      <ul>${p.pts.map(x=>`<li>${x}</li>`).join("")}</ul>
+    </article>`).join("");
+  $("#skillList").innerHTML = DATA.skills[lang].map(g => `
+    <div class="skill-group"><h4>${g.h}</h4><ul>${g.items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
+  $("#worksGrid").innerHTML = DATA.works.map((w,i) => `
+    <article class="work-card${w.video?" is-video":""}" data-idx="${i}" data-type="works"${w.video?' data-video="1"':''}>
+      <div class="work-media">${w.video
+        ? `<video class="work-video" src="${w.video}" poster="${w.poster}" controls loop muted playsinline preload="metadata"></video>`
+        : `<img src="${w.src}" alt="${w[lang==="zh"?"zh":"en"]}" loading="lazy">`}</div>
+      <div class="work-info"><h3>${w[lang==="zh"?"zh":"en"]}<span class="arrow">→</span></h3><div class="wtag">${w[lang==="zh"?"tagZh":"tagEn"]}</div></div>
+    </article>`).join("");
+  const rowHTML = x => `<li class="${x.img!=null?"has-cert":""}"${x.img!=null?` data-gallery="${x.img}"`:""}>${x.t}</li>`;
+  $("#honorGroups").innerHTML = DATA.honors[lang].map(g => {
+    const left = g.items.filter(x => !x.side);
+    if (!left.length) return "";
+    return `<div class="honor-group"><h3>${g.group}</h3><ul>${left.map(rowHTML).join("")}</ul></div>`;
+  }).join("");
+  const sideItems = DATA.honors[lang].flatMap(g => g.items.filter(x => x.side));
+  $("#sideList").innerHTML = `<div class="honor-group"><h3>${lang==="zh"?"在校荣誉":"Campus Honors"}</h3><ul>${sideItems.map(rowHTML).join("")}</ul></div>`;
+  buildDeck();
+  $$("#honorGroups li.has-cert, #sideList li.has-cert").forEach(li => {
+    const idx = +li.dataset.gallery;
+    li.addEventListener("mouseenter", () => setActive(idx));
+    li.addEventListener("click", () => { setActive(idx); openLb("gallery", idx); });
+  });
+  bindCards();
+}
+
+/* ---------- 语言 ---------- */
+function applyLang(){
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  const dict = I18N[lang];
+  $$("[data-i18n]").forEach(el => { el.textContent = dict[el.dataset.i18n]; });
+  $$("[data-i18n-html]").forEach(el => { el.innerHTML = dict[el.dataset.i18nHtml]; });
+  $("#langZh").classList.toggle("on", lang === "zh");
+  $("#langEn").classList.toggle("on", lang === "en");
+  const cvMap = { zh: "assets/docs/黄小鹏-中文简历.pdf", en: "assets/docs/HUANG-Xiaopeng-CV-EN.pdf" };
+  $("#heroDownload").href = cvMap[lang];
+  renderDynamic();
+}
+$("#langBtn").addEventListener("click", () => {
+  lang = lang === "zh" ? "en" : "zh";
+  localStorage.setItem("hxp-lang", lang);
+  applyLang();
+});
+
+/* ---------- 导航 ---------- */
+const nav = $("#nav"), navLinks = $("#navLinks"), menuBtn = $("#menuBtn");
+menuBtn.addEventListener("click", () => {
+  menuBtn.classList.toggle("open");
+  navLinks.classList.toggle("open");
+});
+$$(".nav-link").forEach(a => a.addEventListener("click", () => {
+  menuBtn.classList.remove("open"); navLinks.classList.remove("open");
+}));
+window.addEventListener("scroll", () => {
+  nav.classList.toggle("scrolled", window.scrollY > 10);
+  $("#toTop").classList.toggle("show", window.scrollY > 480);
+  highlightNav();
+}, { passive: true });
+
+const sections = ["home","resume","works","honors","contact"].map(id => document.getElementById(id));
+function highlightNav(){
+  let current = "home";
+  sections.forEach(s => { if (s && window.scrollY >= s.offsetTop - 120) current = s.id; });
+  $$(".nav-link").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+}
+
+/* ---------- 滚动揭示 ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+function observeReveal(){ $$(".rv").forEach(el => io.observe(el)); }
+
+/* ---------- 灯箱 ---------- */
+const lightbox = $("#lightbox"), lbImg = $("#lbImg"), lbCaption = $("#lbCaption");
+let lbList = [], lbPos = 0;
+function openLb(type, idx){
+  lbList = type === "works" ? DATA.works : DATA.gallery;
+  lbPos = idx; fillLb(); lightbox.classList.add("open"); document.body.style.overflow = "hidden";
+}
+function fillLb(){
+  const item = lbList[lbPos];
+  lbImg.src = item.src; lbImg.alt = item[lang==="zh"?"zh":"en"];
+  lbCaption.textContent = item[lang==="zh"?"zh":"en"];
+}
+function closeLb(){ lightbox.classList.remove("open"); document.body.style.overflow = ""; }
+function stepLb(dir){ lbPos = (lbPos + dir + lbList.length) % lbList.length; fillLb(); }
+function bindCards(){
+  $$("[data-type='works']").forEach(c => c.addEventListener("click", () => { if (c.dataset.video) return; openLb("works", +c.dataset.idx); }));
+  $$("[data-type='gallery']").forEach(c => c.addEventListener("click", () => openLb("gallery", +c.dataset.idx)));
+}
+
+/* ---------- 证书叠放卡组 ---------- */
+function buildPool(sel, idxs){
+  $(sel).innerHTML = idxs.map(i=>{
+    const g = DATA.gallery[i];
+    return `<article class="deck-card${g.p?" portrait":""}" data-idx="${i}" data-type="gallery">
+      <img src="${g.src}" alt="${g[lang==="zh"?"zh":"en"]}" loading="lazy">
+      <div class="deck-cap">${g[lang==="zh"?"zh":"en"]}</div>
+    </article>`;
+  }).join("");
+}
+function buildDeck(){
+  buildPool("#cardDeck", DATA.gallery.map((_,i)=>i));
+  setActive(5);
+}
+function setActive(idx){
+  $$("#cardDeck .deck-card").forEach(card => {
+    const i = +card.dataset.idx;
+    const r = i === idx ? 0 : Math.min(Math.abs(i - idx), 3);
+    card.style.setProperty("--r", r);
+    card.style.setProperty("--dir", i % 2 ? 1 : -1);
+    card.classList.toggle("active", i === idx);
+  });
+  $$("#honorGroups li.has-cert").forEach(li => li.classList.toggle("active", +li.dataset.gallery === idx));
+}
+
+$("#lbClose").addEventListener("click", closeLb);
+$("#lbPrev").addEventListener("click", (e) => { e.stopPropagation(); stepLb(-1); });
+$("#lbNext").addEventListener("click", (e) => { e.stopPropagation(); stepLb(1); });
+lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLb(); });
+document.addEventListener("keydown", (e) => {
+  if (!lightbox.classList.contains("open")) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowLeft") stepLb(-1);
+  if (e.key === "ArrowRight") stepLb(1);
+});
+
+/* ---------- 复制邮箱 / 返回顶部 ---------- */
+const toast = $("#toast");
+let toastTimer;
+function showToast(msg){
+  toast.textContent = msg; toast.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+$("#copyEmail").addEventListener("click", async () => {
+  const email = "huangxiaopeng2027@163.com";
+  try { await navigator.clipboard.writeText(email); showToast(lang === "zh" ? "邮箱已复制" : "Email copied"); }
+  catch { showToast(email); }
+});
+$("#toTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+/* ---------- 初始化 ---------- */
+applyLang();
+observeReveal();
+highlightNav();
+</script>
+</body>
+</html>
