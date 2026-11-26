@@ -265,7 +265,7 @@ section{padding:clamp(64px,9vw,110px) 0;position:relative;scroll-margin-top:64px
     </div>
     <div class="hero-cta rv">
       <a href="#works" class="btn btn-ink"><span data-i18n="cta_works">查看作品</span><span class="arrow">→</span></a>
-      <a class="btn btn-ghost" id="heroDownload" href="assets/docs/黄小鹏-中文简历.pdf" download><span data-i18n="cta_cv">下载简历</span><span class="arrow">↓</span></a>
+      <a class="btn btn-ghost" id="heroDownload" href="assets/docs/HUANG-Xiaopeng-CV-CN.pdf" download><span data-i18n="cta_cv">下载简历</span><span class="arrow">↓</span></a>
       <a href="#contact" class="btn btn-ghost" data-i18n="cta_contact">联系我</a>
     </div>
   </div>
@@ -282,7 +282,7 @@ section{padding:clamp(64px,9vw,110px) 0;position:relative;scroll-margin-top:64px
     <div class="cv-toolbar rv">
       <div></div>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-ghost" id="cvCn" href="assets/docs/黄小鹏-中文简历.pdf" download><span data-i18n="cv_cn">中文简历 PDF</span></a>
+        <a class="btn btn-ghost" id="cvCn" href="assets/docs/HUANG-Xiaopeng-CV-CN.pdf" download><span data-i18n="cv_cn">中文简历 PDF</span></a>
         <a class="btn btn-ghost" id="cvEn" href="assets/docs/HUANG-Xiaopeng-CV-EN.pdf" download><span data-i18n="cv_en">English CV PDF</span></a>
       </div>
     </div>
@@ -479,6 +479,13 @@ const DATA = {
       { group: "专利成果", items: [
         { t: "一种双重防触电插座 · 实用新型专利 ZL 2024 2 1324288.3", img: 5 }
       ] },
+      { group: "硕士录取", items: [
+        { t: "都柏林大学（UCD）· 工程管理硕士 MEngSc 条件录取（2027 秋入学）", img: 19 },
+        { t: "科克大学（UCC）· 机械工程硕士 MEngSc 条件录取（2027 秋入学）", img: 20 }
+      ] },
+      { group: "语言成绩", items: [
+        { t: "IELTS Academic 总分 5.5（听 5.0 · 读 5.5 · 写 5.5 · 说 5.0）", img: 18 }
+      ] },
       { group: "国家级", items: [
         { t: "第九届“创客中国”产教融合创新创业大赛 创客组三等奖", img: 6 },
         { t: "CATICS 3D 团队一等奖（全国第 19 名）", img: 1 },
@@ -506,6 +513,13 @@ const DATA = {
     en: [
       { group: "Patent", items: [
         { t: "Anti-shock Socket — Utility Model Patent ZL 2024 2 1324288.3", img: 5 }
+      ] },
+      { group: "Postgraduate Offers", items: [
+        { t: "University College Dublin — MEngSc Engineering Management, Conditional Offer (2027 intake)", img: 19 },
+        { t: "University College Cork — MEngSc Mechanical Engineering, Conditional Offer (2027 intake)", img: 20 }
+      ] },
+      { group: "English Proficiency", items: [
+        { t: "IELTS Academic Overall 5.5 (L 5.0 · R 5.5 · W 5.5 · S 5.0)", img: 18 }
       ] },
       { group: "National", items: [
         { t: "3rd Prize, Maker China Integrated Innovation & Entrepreneurship Competition (National)", img: 6 },
@@ -550,7 +564,10 @@ const DATA = {
     { src: "assets/awards/cadre-23.jpg", zh: "2023–2024 学年优秀学生干部", en: "Outstanding Student Cadre, 2023–2024" },
     { src: "assets/awards/cadre-24.jpg", zh: "2024–2025 学年优秀学生干部", en: "Outstanding Student Cadre, 2024–2025" },
     { src: "assets/awards/model-24.jpg", zh: "2024–2025 学年优秀大学生标兵", en: "Model Student, 2024–2025" },
-    { src: "assets/awards/merit-24-second.jpg", zh: "2024–2025 学年素质分二等奖学金", en: "Merit Scholarship, 2nd Class, 2024–2025" }
+    { src: "assets/awards/merit-24-second.jpg", zh: "2024–2025 学年素质分二等奖学金", en: "Merit Scholarship, 2nd Class, 2024–2025" },
+    { src: "assets/awards/ielts-55.png", zh: "雅思成绩单 · IELTS Academic 5.5", en: "IELTS Academic Report — Overall 5.5", p: 1 },
+    { src: "assets/awards/offer-ucd.png", zh: "UCD 工程管理硕士条件录取通知书", en: "UCD MEngSc Engineering Management Conditional Offer", p: 1 },
+    { src: "assets/awards/offer-ucc.png", zh: "UCC 机械工程硕士条件录取通知书", en: "UCC MEngSc Mechanical Engineering Conditional Offer", p: 1 }
   ]
 };
 
@@ -646,7 +663,7 @@ function applyLang(){
   $$("[data-i18n-html]").forEach(el => { el.innerHTML = dict[el.dataset.i18nHtml]; });
   $("#langZh").classList.toggle("on", lang === "zh");
   $("#langEn").classList.toggle("on", lang === "en");
-  const cvMap = { zh: "assets/docs/黄小鹏-中文简历.pdf", en: "assets/docs/HUANG-Xiaopeng-CV-EN.pdf" };
+  const cvMap = { zh: "assets/docs/HUANG-Xiaopeng-CV-CN.pdf", en: "assets/docs/HUANG-Xiaopeng-CV-EN.pdf" };
   $("#heroDownload").href = cvMap[lang];
   renderDynamic();
 }
